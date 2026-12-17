@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "vault": {
+      "type": "streamable-http",
+      "url": "https://vault.ems-place.com/api/mcp"
+    }
+  }
+}

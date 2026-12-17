@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "vault": {
+      "serverUrl": "https://vault.ems-place.com/api/mcp"
+    }
+  }
+}

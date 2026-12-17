@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ems-vault",
+  "version": "0.1.0",
+  "description": "Work in your Vault notes from your AI assistant: find, write, organize and plan in Markdown documents, with a knowledge base your agents share.",
+  "author": {
+    "name": "Emre Bozkurt",
+    "url": "https://github.com/Emre-Bozkurt-xyz"
+  },
+  "homepage": "https://vault.ems-place.com",
+  "repository": "https://github.com/Emre-Bozkurt-xyz/vault-plugin",
+  "license": "MIT",
+  "keywords": [
+    "vault",
+    "notes",
+    "markdown",
+    "documents",
+    "knowledge-base",
+    "tasks"
+  ],
+  "displayName": "Vault",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Give me a tour of my Vault",
+    "Find my notes on a topic and sum up what they say",
+    "Turn this conversation into a note in the right folder"
+  ]
+}

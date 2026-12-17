@@ -1,0 +1,20 @@
+{
+  "name": "ems-place",
+  "interface": {
+    "displayName": "Ems Place"
+  },
+  "plugins": [
+    {
+      "name": "ems-vault",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ems-vault"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

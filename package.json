@@ -1,0 +1,13 @@
+{
+  "name": "vault-plugin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "clients": "node scripts/clients.mjs",
+    "seen": "node scripts/seen.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

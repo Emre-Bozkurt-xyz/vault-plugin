@@ -1,0 +1,27 @@
+{
+  "name": "ems-vault",
+  "displayName": "Vault",
+  "version": "0.1.0",
+  "description": "Work in your Vault notes from your AI assistant: find, write, organize and plan in Markdown documents, with a knowledge base your agents share.",
+  "shortDescription": "Find, write and organize your Vault notes",
+  "url": "https://vault.ems-place.com/api/mcp",
+  "homepage": "https://vault.ems-place.com",
+  "repository": "https://github.com/Emre-Bozkurt-xyz/vault-plugin",
+  "privacyPolicyUrl": "https://vault.ems-place.com/privacy",
+  "termsOfServiceUrl": "https://vault.ems-place.com/terms",
+  "license": "MIT",
+  "author": { "name": "Emre Bozkurt", "url": "https://github.com/Emre-Bozkurt-xyz" },
+  "keywords": ["vault", "notes", "markdown", "documents", "knowledge-base", "tasks"],
+  "prompts": [
+    "Give me a tour of my Vault",
+    "Find my notes on a topic and sum up what they say",
+    "Turn this conversation into a note in the right folder"
+  ],
+  "brandColor": "#0D0D0D",
+  "onboardingSkill": "take-the-tour",
+  "marketplace": {
+    "name": "ems-place",
+    "displayName": "Ems Place",
+    "description": "Plugins for the apps at ems-place.com."
+  }
+}
