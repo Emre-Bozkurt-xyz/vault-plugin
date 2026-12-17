@@ -10,6 +10,8 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { PLUGIN_DIR, ROOT, staleFiles } from "./build.mjs";
+import { serverGuideState } from "./server-guide.mjs";
+import { parseSkill } from "./skill-file.mjs";
 
 /** About 600 tokens for all descriptions together. */
 export const DESCRIPTION_BUDGET = 2_400;
@@ -31,24 +33,6 @@ export function serverKnowledgeIn(text) {
       problem: `"${match[0].trim()}" ${why}; describe it in words, the server has the exact form`,
     })),
   );
-}
-
-/** Frontmatter (single-line or folded values) and body of a SKILL.md. */
-export function parseSkill(source) {
-  const match = source.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
-  if (!match) return null;
-  const fields = {};
-  let key = null;
-  for (const line of match[1].split("\n")) {
-    const field = line.match(/^([a-zA-Z-]+):\s*(.*)$/);
-    if (field) {
-      key = field[1];
-      fields[key] = /^[>|]-?$/.test(field[2]) ? "" : field[2];
-    } else if (key) {
-      fields[key] = `${fields[key]} ${line.trim()}`.trim();
-    }
-  }
-  return { fields, body: match[2] };
 }
 
 function markdownFiles(directory) {
@@ -113,7 +97,10 @@ async function main() {
   const { contextFor } = await import(new URL(`../${PLUGIN_DIR}/hooks/session-start.mjs`, import.meta.url));
   const hook = serverKnowledgeIn(contextFor("example")).map(({ problem }) => `The hook's text: ${problem}`);
 
-  const all = [...stale, ...problems, ...hook];
+  // Only where Vault's repo is at hand; CI has just this one.
+  const guide = serverGuideState() === "different" ? ['Vault\'s copy of write-notes is out of date: run "npm run server-guide"'] : [];
+
+  const all = [...stale, ...problems, ...hook, ...guide];
   if (all.length > 0) {
     console.error(all.join("\n"));
     process.exit(1);

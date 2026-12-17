@@ -25,6 +25,10 @@ in the hook's text. Say "read the guide on boards" or "show the moves before
 making them". `npm run check` fails on anything that looks like one. If a skill
 needs a fact the server does not give, add it to the server.
 
+`write-notes` is also served by Vault, for apps without the plugin. After
+changing it run `npm run server-guide`, which writes the copy in the Vault repo;
+`npm run check` fails while the two differ.
+
 Also:
 
 - The user's own knowledge base rules outrank a skill. Say so where it matters.

@@ -5,7 +5,8 @@ import path from "node:path";
 import { after, test } from "node:test";
 
 import { CONFIG, PLUGIN_DIR, generatedFiles, staleFiles } from "../scripts/build.mjs";
-import { checkSkills, parseSkill, serverKnowledgeIn } from "../scripts/check.mjs";
+import { checkSkills, serverKnowledgeIn } from "../scripts/check.mjs";
+import { parseSkill } from "../scripts/skill-file.mjs";
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-skills-"));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));

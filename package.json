@@ -8,7 +8,8 @@
     "test": "node --test test/*.test.mjs",
     "clients": "node scripts/clients.mjs",
     "seen": "node scripts/seen.mjs",
-    "zip": "node scripts/chatgpt-zip.mjs"
+    "zip": "node scripts/chatgpt-zip.mjs",
+    "server-guide": "node scripts/server-guide.mjs"
   },
   "engines": {
     "node": ">=20"
