@@ -17,21 +17,9 @@ const manifest = files[`${PLUGIN_DIR}/plugin.json`];
 const servers = files[`${PLUGIN_DIR}/mcp.json`];
 
 delete manifest.extensions["com.openai"].hooks;
-const { origin } = new URL(CONFIG.url);
-for (const server of Object.values(servers.mcpServers)) {
-  // An uploaded package has to say how to sign in (OpenAI's packaging docs).
-  server.extensions = {
-    "com.openai": {
-      auth: {
-        type: "oauth",
-        authorizationUrl: `${origin}/oauth/authorize`,
-        tokenUrl: `${origin}/oauth/token`,
-        registrationUrl: `${origin}/oauth/register`,
-        client: { mode: "dcr" },
-      },
-    },
-  };
-}
+// No sign-in block in mcp.json, though OpenAI's docs ask for one in public
+// submissions: Codex 0.178 drops a server that has it. Vault advertises its
+// sign-in itself.
 
 fs.writeFileSync(path.join(folder, "plugin.json"), serialize(manifest));
 fs.writeFileSync(path.join(folder, "mcp.json"), serialize(servers));

@@ -37,3 +37,13 @@ major update with `npm run clients` and `npm run seen`, and change the date.
   top-level `bin/` folder would block installing there (from its docs).
 - Codex sends the git remote to the model provider by itself, so a project name
   in a recorded request does not prove the hook ran.
+- **Codex drops an MCP server whose entry has an `extensions` section**, even the
+  `com.openai` sign-in block OpenAI's docs ask for in submissions, and says
+  nothing. `mcp.json` stays without one.
+- **In chats** (from each app's docs, 2026-12-17; not tried): claude.ai takes the
+  plugin from GitHub for the whole account, with its skills and connection.
+  ChatGPT on the web can take a ZIP (`npm run zip`), depending on the plan. No
+  hook runs in an ordinary chat, and ours has nothing to say outside a git
+  project.
+- A plugin on a claude.ai account also syncs to Claude Code. With the same plugin
+  installed there, Claude Code loads the installed one and leaves the other out.
