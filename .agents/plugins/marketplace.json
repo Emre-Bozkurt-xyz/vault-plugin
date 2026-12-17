@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "ems-vault",
+      "name": "vault",
       "source": {
         "source": "local",
-        "path": "./plugins/ems-vault"
+        "path": "./plugins/vault"
       },
       "policy": {
         "installation": "AVAILABLE",

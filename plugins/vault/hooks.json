@@ -1,5 +1,5 @@
 {
-  "ems-vault": {
+  "vault": {
     "SessionStart": [
       {
         "type": "command",

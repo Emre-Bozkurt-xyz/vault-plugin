@@ -6,7 +6,7 @@ import path from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
-const SCRIPT = fileURLToPath(new URL("../plugins/ems-vault/hooks/session-start.mjs", import.meta.url));
+const SCRIPT = fileURLToPath(new URL("../plugins/vault/hooks/session-start.mjs", import.meta.url));
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-hook-"));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
 

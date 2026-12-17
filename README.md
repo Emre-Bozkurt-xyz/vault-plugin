@@ -21,7 +21,7 @@ time.
 
 ```
 claude plugin marketplace add Emre-Bozkurt-xyz/vault-plugin
-claude plugin install ems-vault@ems-place
+claude plugin install vault@ems-place
 ```
 
 Then run `/mcp` in a session and sign in to Vault.
@@ -30,7 +30,7 @@ Then run `/mcp` in a session and sign in to Vault.
 
 ```
 codex plugin marketplace add Emre-Bozkurt-xyz/vault-plugin
-codex plugin add ems-vault@ems-place
+codex plugin add vault@ems-place
 ```
 
 Codex keeps a plugin's hooks off until you have looked at them: open `/hooks`
@@ -39,7 +39,7 @@ to turn on the session nudge. Everything else works without it.
 **Google Antigravity**
 
 ```
-agy plugin install https://github.com/Emre-Bozkurt-xyz/vault-plugin/tree/main/plugins/ems-vault
+agy plugin install https://github.com/Emre-Bozkurt-xyz/vault-plugin/tree/main/plugins/vault
 ```
 
 Then ask: *"Give me a tour of my Vault."*
@@ -49,7 +49,7 @@ Then ask: *"Give me a tour of my Vault."*
 - Your assistant reaches Vault as you, through Vault's own sign-in. You can see
   every connected app, what it did last, and disconnect it in Vault under
   Settings → Connected apps.
-- The session nudge is [one short script](plugins/ems-vault/hooks/session-start.mjs).
+- The session nudge is [one short script](plugins/vault/hooks/session-start.mjs).
   It reads the name of the git project you have open and tells your assistant.
   It opens no connection and writes no file. It needs Node.js; without it, the
   nudge is skipped.

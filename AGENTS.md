@@ -44,7 +44,7 @@ Also:
 the `.claude-plugin`, `.antigravity-plugin` and `.agents` files). They are
 committed, because apps install straight from git.
 
-`name` (`ems-vault`) and the marketplace name (`ems-place`) are permanent:
+`name` (`vault`) and the marketplace name (`ems-place`) are permanent:
 changing either breaks every install.
 
 ## 4. Done means verified

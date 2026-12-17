@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "ems-vault",
+  "name": "vault",
   "version": "0.1.0",
   "description": "Work in your Vault notes from your AI assistant: find, write, organize and plan in Markdown documents, with a knowledge base your agents share.",
   "author": {

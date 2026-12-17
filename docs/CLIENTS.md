@@ -11,7 +11,7 @@ major update with `npm run clients` and `npm run seen`, and change the date.
 | Hooks | `hooks/hooks.json`, found by itself | `hooks/hooks.json`, only when the manifest names it | `hooks.json` |
 | Hook's shell on Windows | Git Bash | PowerShell | `cmd.exe` |
 | Plugin folder in a hook | `${CLAUDE_PLUGIN_ROOT}` | the same, filled in by Codex | the working directory |
-| Skill the model sees | `ems-vault:<name>` and description | `ems-vault:<name>` **only** | `<name>` (from its docs) |
+| Skill the model sees | `vault:<name>` and description | `vault:<name>` **only** | `<name>` (from its docs) |
 | Hook text reaches the model | seen | seen | hook loaded; not seen yet |
 | Vault's tools reach the model | seen, local server | seen, local server | not seen yet |
 | Vault's sign-in | not tried yet | not tried yet | not tried yet |
