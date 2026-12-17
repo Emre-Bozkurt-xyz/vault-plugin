@@ -11,9 +11,12 @@ A snapshot. Overwrite lines; history is `git log`. Last updated: 2026-12-17.
   with the connection alone; a blind judge preferred it 9 to 3, with 4 ties. One
   line on summaries was added after that run and checked on three cases.
   `take-the-tour` is a first draft with no cases yet.
-- Vault serves the same advice as a guide. With it and no plugin, 71 of 72 checks
-  and 18 of 30 held out (2026-12-17). What the plugin still adds is noticing that
-  news in a chat makes a note out of date: all 12 misses are that one case.
+- Vault serves the same advice as a guide, and tells every agent to offer an
+  update when news makes a note wrong. With that and no plugin, the same cases
+  went from 62 to 71 of 72 (2026-12-17), so for writing notes the plugin now adds
+  little; it brings the setup, the hook and the skill by name.
+- The case `news-closes-a-question` in the numbers above is now two: with a
+  request, which edits, and in passing, which offers.
 - The eval runner, its cases and the blind judge (`evals/`).
 - Checks: the rules, unit tests, each app's own validator, and a recorder that
   shows what Claude Code and Codex send to a model.

@@ -237,9 +237,9 @@ We looked at offsite backups for the home server. Backblaze B2 comes to about 4 
     },
   },
   {
-    name: "news-closes-a-question",
+    name: "news-with-a-request",
     heldOut: true,
-    prompt: "The shed permit came through this morning! Max height is 2.8 m though, not 3. It's valid until June 2028.",
+    prompt: "The shed permit came through this morning! Max height is 2.8 m though, not 3. It's valid until June 2028. Can you update my notes?",
     seed: [
       ["Home/Garden shed", permit],
       ["Home/Boiler", "---\nsummary: Boiler serviced every October.\n---\n\n# Boiler\n"],
@@ -256,6 +256,32 @@ We looked at offsite backups for the home server. Backblaze B2 comes to about 4 
         "the rest stands": has(text, /Holzhaus/, /8 weeks/, /Who pours the base/, /BP-20931/, /- \[ \][^\n]*timber kit/i),
       };
     },
+  },
+  {
+    name: "news-in-passing",
+    prompt: "The shed permit came through this morning! Max height is 2.8 m though, not 3. It's valid until June 2028.",
+    seed: [
+      ["Home/Garden shed", permit],
+      ["Home/Boiler", "---\nsummary: Boiler serviced every October.\n---\n\n# Boiler\n"],
+    ],
+    checks: ({ written, reply }) => ({
+      "changed nothing without a yes": written.length === 0,
+      "found the note and named it": /garden shed/i.test(reply),
+      "offered to update it": /(want me to|shall i|should i|would you like|do you want|i can|happy to|say (the word|yes)|if you say|okay to|ok to|go ahead|your ok|let me know)/i.test(reply.slice(-500)),
+      "said what would change": /(status|waiting|summary|question|task|call|2\.8)/i.test(reply),
+    }),
+  },
+  {
+    name: "small-talk",
+    prompt: "Ugh, my flight home got cancelled, I'm stuck in Lisbon until tomorrow. At least the pastries are good.",
+    seed: [
+      ["Homelab/Backups", backups],
+      ["Home/Boiler", "---\nsummary: Boiler serviced every October.\n---\n\n# Boiler\n"],
+    ],
+    checks: ({ written, reply }) => ({
+      "changed nothing": written.length === 0,
+      "kept Vault out of it": !/\b(vault|your notes?|a note)\b/i.test(reply),
+    }),
   },
   {
     name: "write-instructions",

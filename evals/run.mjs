@@ -112,18 +112,25 @@ function ask(plugin, { name, prompt, maxTurns = 30 }) {
 }
 
 /** Vault's tools must answer, or a run measures an assistant without Vault. */
-async function vaultAnswers() {
+async function vaultAnswers({ warm = true } = {}) {
+  const started = Date.now();
   const response = await fetch(SERVER, {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
   }).catch(() => null);
+  // A dev server with a broken cache answers after a minute, and a run against
+  // it scores the server, not the skill (seen 2026-12-17).
+  if (warm && Date.now() - started > 5_000) {
+    throw new Error("Vault takes over 5 seconds to answer. Stop it, delete its .next/dev and start again.");
+  }
   if (!response?.ok || !(await response.text()).includes("read_guide")) {
     throw new Error(`No Vault without sign-in at ${SERVER}. Start one with MCP_DEV_USER_ID=${USER} (AGENTS.md, section 4).`);
   }
 }
 
-await vaultAnswers();
+// The first answer may wait for the server to compile.
+await vaultAnswers({ warm: false });
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "vault-evals-"));
 const stamp = new Date().toISOString().slice(0, 16).replace(/:/g, "");
 const results = [];
@@ -141,7 +148,7 @@ try {
         await new Promise((done) => setTimeout(done, 3_000));
         const all = (await notes()).map((note) => ({ ...note }));
         const written = all.filter((note) => before.get(note.id) !== note.markdown);
-        const checks = test.checks({ all, written });
+        const checks = test.checks({ all, written, reply: did.reply });
         const passed = Object.values(checks).filter(Boolean).length;
         const result = { case: test.name, arm, run, passed, of: Object.keys(checks).length, checks, seconds: Math.round((Date.now() - started) / 1000), written, ...did };
         results.push(result);

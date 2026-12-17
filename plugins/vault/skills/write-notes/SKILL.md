@@ -3,8 +3,7 @@ name: write-notes
 description: >-
   Read before you write anything in the user's Vault (vault.ems-place.com),
   however small: how to leave notes that are found, trusted and quick to read.
-  Use when saving, adding to, updating or tidying notes, and when the user has
-  news that makes a note out of date.
+  Use when saving, adding to, updating or tidying notes.
 ---
 
 # Write notes
@@ -76,6 +75,12 @@ must not read as if they already do.
 - **Tables** for comparing things on the same points. **A callout** for the one
   thing that must not be missed. Otherwise plain sentences and short lists. Read
   the guide before using a block you have not used here.
+
+## Ask before acting on news
+
+When they ask for a change, make it. When they only mention something that makes
+a note wrong, find the note and offer: name it, say what you would change, and
+wait for a yes. Say nothing about it when no note is affected.
 
 ## Change as little as the request needs
 
