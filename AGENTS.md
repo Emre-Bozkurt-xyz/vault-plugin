@@ -58,6 +58,14 @@ records what reaches the model. With a local Vault running under
 `MCP_DEV_USER_ID` (see Vault's `AGENTS.md` §5), `npm run seen -- --url
 http://localhost:3000/api/mcp` also proves the connection.
 
+After changing a skill, measure it: `node evals/run.mjs` asks the same things
+with the plugin and with only its connection, against that local Vault (it also
+needs `npm run collab` there), and `node evals/judge.mjs` compares the results
+blind. These are real model calls on the user's plan, so run the cases that
+matter (`--case a,b --runs 1`) while working and all of them at the end. Write a
+skill against what goes wrong without it; what models already do well needs no
+words. Never tune a skill to a case marked `heldOut`.
+
 `clients` and `seen` use throwaway homes. Never install a test build into the
 user's own apps, and never copy their credentials into a test.
 

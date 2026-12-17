@@ -6,22 +6,26 @@ A snapshot. Overwrite lines; history is `git log`. Last updated: 2026-12-17.
 
 - The package for Claude, Codex and Antigravity, generated from one config.
 - The session-start hook.
-- One skill, `take-the-tour` (a first draft, not yet through evals).
+- Two skills. `write-notes` is measured: on 2026-12-17, two runs of eight cases
+  with Sonnet, 72 of 72 checks and 30 of 30 on held-out cases, against 62 and 16
+  with the connection alone; a blind judge preferred it 9 to 3, with 4 ties. One
+  line on summaries was added after that run and checked on three cases.
+  `take-the-tour` is a first draft with no cases yet.
+- The eval runner, its cases and the blind judge (`evals/`).
 - Checks: the rules, unit tests, each app's own validator, and a recorder that
   shows what Claude Code and Codex send to a model.
 
 ## Next
 
 The plan's open steps (Vault repo, `docs/38_AGENT_PLUGIN_PLAN.md`): finish step 1
-below, then `write-notes` and the eval setup, then the other four skills.
+below, then cases for the tour, then the other four skills.
 
 ## Waiting on Emre
 
-- Publish the repo on GitHub (public).
-- Sign in to Vault once from each app with the plugin installed. Antigravity's
-  CLI is not signed in to Google on this laptop, so its hook has been loaded but
-  not seen reaching a model.
+- Sign in to Vault once from each app with the plugin installed.
 
 ## Known issues
 
-- CI has not run yet; it starts with the first push.
+- `write-notes` was measured with Claude only. Codex and Antigravity receive it,
+  but how well their models follow it has not been tried.
+- The eval tool leaves its sandboxes in the temp folder (`claude-eval-*`).

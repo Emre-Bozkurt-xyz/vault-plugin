@@ -10,7 +10,10 @@ documents, from Claude, Codex and Google Antigravity. One install brings:
 - **A nudge at the start of a session**, so a coding agent remembers that you
   may have notes on the project it has open.
 
-> In development. 0.1.0 is not released yet; the skills so far: `take-the-tour`.
+> Early days. The skills so far:
+>
+> - `write-notes`: leaves notes that are found, trusted and quick to read
+> - `take-the-tour`: looks at what you have and offers something useful to do
 
 ## Install
 
