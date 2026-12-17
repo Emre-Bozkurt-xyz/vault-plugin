@@ -7,7 +7,10 @@
     "check": "node scripts/check.mjs",
     "test": "node --test test/*.test.mjs",
     "clients": "node scripts/clients.mjs",
-    "seen": "node scripts/seen.mjs"
+    "seen": "node scripts/seen.mjs",
+    "zip": "node scripts/chatgpt-zip.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
