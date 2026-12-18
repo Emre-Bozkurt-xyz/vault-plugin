@@ -67,13 +67,12 @@ export function generatedFiles(config = CONFIG) {
       mcpServers: { [SERVER]: { type: "streamable-http", url } },
     },
 
-    // Claude Code, Claude apps and Cowork.
+    // Claude Code, Claude apps and Cowork. Only keys Claude knows: claude.ai
+    // warns on every sync about any other (it did for an icon and the privacy
+    // and terms links), though Claude Code's validator lets them pass.
     [`${PLUGIN_DIR}/.claude-plugin/plugin.json`]: {
       ...identity,
       displayName,
-      icon: "./assets/icon.png",
-      privacyPolicyUrl,
-      termsOfServiceUrl,
       mcpServers: { [SERVER]: { type: "http", url } },
     },
 

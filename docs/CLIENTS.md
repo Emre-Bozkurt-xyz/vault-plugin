@@ -45,5 +45,10 @@ major update with `npm run clients` and `npm run seen`, and change the date.
   ChatGPT on the web can take a ZIP (`npm run zip`), depending on the plan. No
   hook runs in an ordinary chat, and ours has nothing to say outside a git
   project.
+- **claude.ai warns about manifest keys it does not know** when it syncs a
+  marketplace (seen 2026-12-17 for `icon`, `privacyPolicyUrl` and
+  `termsOfServiceUrl`; it drops them and syncs anyway). `claude plugin validate`
+  2.1.351 does not catch this, so the Claude manifest carries only `displayName`
+  and the server beyond the shared fields.
 - A plugin on a claude.ai account also syncs to Claude Code. With the same plugin
   installed there, Claude Code loads the installed one and leaves the other out.

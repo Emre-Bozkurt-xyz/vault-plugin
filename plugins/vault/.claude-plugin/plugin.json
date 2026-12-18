@@ -18,9 +18,6 @@
     "tasks"
   ],
   "displayName": "Vault",
-  "icon": "./assets/icon.png",
-  "privacyPolicyUrl": "https://vault.ems-place.com/privacy",
-  "termsOfServiceUrl": "https://vault.ems-place.com/terms",
   "mcpServers": {
     "vault": {
       "type": "http",
